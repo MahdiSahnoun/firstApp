@@ -1,0 +1,48 @@
+<button routerLink="/create">create</button>
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+  <!-- ID -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> ID </th>
+    <td mat-cell *matCellDef="let element"> {{ element.id }} </td>
+  </ng-container>
+
+  <!-- Name -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef> Name </th>
+    <td mat-cell *matCellDef="let element"> {{ element.name }} </td>
+  </ng-container>
+
+  <!-- Type -->
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef> Type </th>
+    <td mat-cell *matCellDef="let element"> {{ element.type }} </td>
+  </ng-container>
+
+  <!-- CIN -->
+  <ng-container matColumnDef="cin">
+    <th mat-header-cell *matHeaderCellDef> CIN </th>
+    <td mat-cell *matCellDef="let element"> {{ element.cin }} </td>
+  </ng-container>
+
+  <!-- Create Date -->
+  <ng-container matColumnDef="createDate">
+    <th mat-header-cell *matHeaderCellDef> Create Date </th>
+    <td mat-cell *matCellDef="let element"> {{ element.createDate }} </td>
+  </ng-container>
+  <!--Actions -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button [routerLink]="['/edit', element.id]" aria-label="Edit">
+        <mat-icon fontIcon="edit"></mat-icon>
+      </button>
+      <button mat-icon-button (click)="delete(element.id)" aria-label="Delete">
+        <mat-icon fontIcon="delete_outline"></mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

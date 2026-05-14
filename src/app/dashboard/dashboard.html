@@ -1,0 +1,133 @@
+<section class="dashboard-header">
+  <h2>Dashboard Overview</h2>
+  <p>Quick summary of your platform activity.</p>
+</section>
+
+<section class="stats-grid">
+  <mat-card appearance="outlined" class="stat-card">
+    <mat-card-header>
+      <mat-card-title>Members</mat-card-title>
+      <mat-card-subtitle>Total registered users</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="stat-value">{{ NbMembers }}</div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="stat-card">
+    <mat-card-header>
+      <mat-card-title>Events</mat-card-title>
+      <mat-card-subtitle>Upcoming and active events</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="stat-value">{{ NbEvents }}</div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="stat-card">
+    <mat-card-header>
+      <mat-card-title>Tools</mat-card-title>
+      <mat-card-subtitle>Configured tools</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="stat-value">{{ NbTools }}</div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="stat-card">
+    <mat-card-header>
+      <mat-card-title>Articles</mat-card-title>
+      <mat-card-subtitle>Published knowledge posts</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="stat-value">{{ NbArticles }}</div>
+    </mat-card-content>
+  </mat-card>
+</section>
+
+<section class="charts-grid">
+  <mat-card appearance="outlined" class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Members vs Events</mat-card-title>
+      <mat-card-subtitle>Line chart overview</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-wrapper">
+        <canvas
+          baseChart
+          [type]="lineChartType"
+          [data]="lineChartData"
+          [options]="lineChartOptions"
+        ></canvas>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Platform Distribution</mat-card-title>
+      <mat-card-subtitle>Pie chart summary</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-wrapper">
+        <canvas
+          baseChart
+          [type]="pieChartType" 
+          [data]="pieChartData"
+          [options]="pieChartOptions"
+        ></canvas>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Events by Description</mat-card-title>
+      <mat-card-subtitle>Event distribution overview</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-wrapper">
+        <canvas
+          baseChart
+          [type]="doughnutChartType"
+          [data]="doughnutChartData"
+          [options]="doughnutChartOptions"
+        ></canvas>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Events per Member</mat-card-title>
+      <mat-card-subtitle>Line chart summary</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-wrapper">
+        <canvas
+          baseChart
+          [type]="memberEventsChartType"
+          [data]="memberEventsChartData"
+          [options]="memberEventsChartOptions"
+        ></canvas>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Event Description Length</mat-card-title>
+      <mat-card-subtitle>Pie chart by description length</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-wrapper">
+        <canvas
+          baseChart
+          [type]="eventDescPieChartType"
+          [data]="eventDescPieChartData"
+          [options]="eventDescPieChartOptions"
+        ></canvas>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>

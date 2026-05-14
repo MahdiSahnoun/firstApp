@@ -1,0 +1,21 @@
+<div class="login-container">
+  <form (ngSubmit)="login()" class="login-form">
+
+    <h2 class="title">Login</h2>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" name="email" [(ngModel)]="email" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" name="password" [(ngModel)]="password" required>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" class="login-btn">
+      Login
+    </button>
+
+  </form>
+</div>

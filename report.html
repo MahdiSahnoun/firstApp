@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide Complet — Projet Angular</title>
+  <style>
+    :root {
+      --primary: #e91e63;
+      --accent: #3f51b5;
+      --dark: #1a1a2e;
+      --card: #ffffff;
+      --bg: #f4f6fb;
+      --code-bg: #1e1e2e;
+      --code-fg: #cdd6f4;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #2d2d2d; line-height: 1.7; }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--accent) 100%);
+      color: white; padding: 50px 40px; text-align: center;
+    }
+    header h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: 1px; }
+    header p  { font-size: 1.1rem; opacity: .8; margin-top: 10px; }
+    header .badge { display: inline-block; background: var(--primary); padding: 4px 14px; border-radius: 20px; font-size: .85rem; margin-top: 12px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--dark); padding: 0 20px;
+      display: flex; flex-wrap: wrap; gap: 4px;
+    }
+    nav a { color: #ccc; text-decoration: none; padding: 14px 16px; font-size: .88rem; transition: color .2s; }
+    nav a:hover { color: white; }
+
+    /* ─── LAYOUT ─── */
+    main { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+    section { margin-bottom: 60px; }
+    h2 {
+      font-size: 1.7rem; color: var(--accent); border-left: 5px solid var(--primary);
+      padding-left: 14px; margin-bottom: 24px; margin-top: 10px;
+    }
+    h3 { font-size: 1.2rem; color: var(--dark); margin: 22px 0 10px; }
+    h4 { font-size: 1rem; color: var(--primary); margin: 16px 0 8px; }
+    p  { margin-bottom: 12px; }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--card); border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08); padding: 28px; margin-bottom: 22px;
+    }
+    .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media(max-width:700px){ .card-row { grid-template-columns: 1fr; } }
+
+    /* ─── CODE ─── */
+    pre {
+      background: var(--code-bg); color: var(--code-fg);
+      border-radius: 10px; padding: 20px; overflow-x: auto;
+      font-size: .85rem; line-height: 1.6; margin: 12px 0;
+      border-left: 4px solid var(--primary);
+    }
+    code { font-family: 'Cascadia Code', 'Fira Code', monospace; }
+    .inline-code {
+      background: #e8eaf6; color: var(--accent); padding: 2px 7px;
+      border-radius: 4px; font-family: monospace; font-size: .9em;
+    }
+
+    /* ─── STEPS ─── */
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+      counter-increment: step; position: relative;
+      padding: 14px 16px 14px 60px; margin-bottom: 14px;
+      background: var(--card); border-radius: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.07);
+    }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 16px; top: 50%;
+      transform: translateY(-50%); width: 32px; height: 32px;
+      background: var(--primary); color: white; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem;
+    }
+
+    /* ─── TABLE ─── */
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,.08); }
+    th { background: var(--accent); color: white; padding: 12px 16px; text-align: left; }
+    td { padding: 11px 16px; border-bottom: 1px solid #eee; font-size: .9rem; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8f9ff; }
+
+    /* ─── QUIZ ─── */
+    .quiz-item { background: var(--card); border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.07); padding: 22px; margin-bottom: 20px; }
+    .quiz-item .question { font-weight: 700; margin-bottom: 12px; color: var(--dark); }
+    .option { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; border-radius: 8px; margin-bottom: 6px; font-size: .92rem; }
+    .option.correct   { background: #dcfce7; border-left: 4px solid var(--green); }
+    .option.incorrect { background: #fee2e2; border-left: 4px solid var(--red); }
+    .option.neutral   { background: #f1f5f9; }
+    .badge-correct   { background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: .8rem; white-space: nowrap; }
+    .badge-incorrect { background: var(--red);   color: white; padding: 2px 8px; border-radius: 4px; font-size: .8rem; white-space: nowrap; }
+    .explanation { background: #eff6ff; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin-top: 10px; font-size: .9rem; }
+    .true-false { display: flex; gap: 14px; margin: 10px 0; }
+    .tf { padding: 8px 22px; border-radius: 20px; font-weight: 700; font-size: .95rem; }
+    .tf.correct   { background: var(--green); color: white; }
+    .tf.incorrect { background: #f1f5f9; color: #888; text-decoration: line-through; }
+
+    /* ─── CONCEPT BOXES ─── */
+    .concept {
+      border-radius: 10px; padding: 18px 20px; margin-bottom: 18px;
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(90deg,#eff6ff 0%,#ffffff 100%);
+    }
+    .concept.warning { border-left-color: var(--yellow); background: linear-gradient(90deg,#fffbeb,#fff); }
+    .concept.success { border-left-color: var(--green); background: linear-gradient(90deg,#f0fdf4,#fff); }
+    .concept.danger  { border-left-color: var(--red); background: linear-gradient(90deg,#fff1f2,#fff); }
+
+    /* ─── FLOW ─── */
+    .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .flow-box { background: var(--accent); color: white; padding: 10px 18px; border-radius: 8px; font-size: .9rem; font-weight: 600; }
+    .flow-box.pink { background: var(--primary); }
+    .flow-box.dark { background: var(--dark); }
+    .arrow { font-size: 1.4rem; color: #aaa; }
+
+    /* ─── FOOTER ─── */
+    footer { text-align: center; padding: 30px; color: #888; font-size: .85rem; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📘 Guide Complet — Projet Angular</h1>
+  <p>Member Management &amp; Events Application</p>
+  <span class="badge">Angular 17+ · Angular Material · JSON Server · TypeScript</span>
+</header>
+
+<nav>
+  <a href="#workflow">Workflow</a>
+  <a href="#models">1. Models</a>
+  <a href="#db">2. DB JSON</a>
+  <a href="#composants">3. Composants</a>
+  <a href="#routes">4. Routes</a>
+  <a href="#services">5. Services</a>
+  <a href="#appels">6. Appels Service</a>
+  <a href="#dialog">7. Dialog</a>
+  <a href="#concepts">Concepts Angular</a>
+  <a href="#comments">Commentaires</a>
+  <a href="#qcm">QCM</a>
+</nav>
+
+<main>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="workflow">
+    <h2>🗺️ Vue d'Ensemble — Architecture du Projet</h2>
+    <div class="card">
+      <div class="flow">
+        <div class="flow-box dark">Interface (Model)</div>
+        <span class="arrow">→</span>
+        <div class="flow-box">Service HTTP</div>
+        <span class="arrow">→</span>
+        <div class="flow-box pink">Composant</div>
+        <span class="arrow">→</span>
+        <div class="flow-box dark">Template HTML</div>
+        <span class="arrow">→</span>
+        <div class="flow-box">Utilisateur</div>
+      </div>
+      <div class="flow" style="margin-top:8px">
+        <div class="flow-box pink">JSON Server (db.json)</div>
+        <span class="arrow">←→ HTTP REST</span>
+        <div class="flow-box">EventService / MemberService</div>
+        <span class="arrow">←→ Observable</span>
+        <div class="flow-box dark">Composant (subscribe)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Étapes de Création du Projet</h3>
+      <ul class="steps">
+        <li><strong>Création des modèles (interfaces TypeScript)</strong> — définir la structure des données</li>
+        <li><strong>Configuration db.json + JSON Server</strong> — simuler une base de données REST locale</li>
+        <li><strong>Création des composants</strong> — liste (Member/Events) + formulaire (create &amp; edit) + dialogs</li>
+        <li><strong>Définir les routes</strong> — relier chaque URL à son composant dans <span class="inline-code">app.routes.ts</span></li>
+        <li><strong>Création des services</strong> — encapsuler les appels HTTP dans des méthodes réutilisables</li>
+        <li><strong>Appels des méthodes de service dans les composants</strong> — via injection de dépendances + subscribe()</li>
+        <li><strong>Création et configuration des dialogs</strong> — MatDialog pour confirmation / formulaires modaux</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="models">
+    <h2>1️⃣ Modèles — Interfaces TypeScript</h2>
+    <div class="card">
+      <p>Un modèle en Angular est une <strong>interface TypeScript</strong>. Elle définit la forme d'un objet — les propriétés et leurs types. Elle ne contient <em>aucune logique</em>.</p>
+
+      <div class="card-row">
+        <div>
+          <h4>📄 models/member.ts</h4>
+          <pre><code>export interface member {
+  id: string;
+  name: string;
+  type: string;
+  cin: string;
+  createDate: string;
+}</code></pre>
+        </div>
+        <div>
+          <h4>📄 models/Evt.ts</h4>
+          <pre><code>export interface Evt {
+  id: string;
+  Titre: string;
+  dateDebut: string;
+  dateFin: string;
+  description: string;
+  image: string;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="concept">
+        <h4>💡 Pourquoi une interface et pas une classe ?</h4>
+        <p>L'interface TypeScript sert uniquement à la <strong>vérification de type à la compilation</strong>. Elle n'existe pas dans le JavaScript final (pas de coût d'exécution). On utilise une classe quand on a besoin de méthodes ou de logique sur l'objet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="db">
+    <h2>2️⃣ Configuration db.json — JSON Server</h2>
+    <div class="card">
+      <p><strong>JSON Server</strong> simule un backend REST complet à partir d'un simple fichier <span class="inline-code">db.json</span>. Chaque clé du JSON devient une collection avec des routes CRUD générées automatiquement.</p>
+
+      <h3>Installation</h3>
+      <pre><code>npm install -g json-server</code></pre>
+
+      <h3>Fichier db.json (dans /assets)</h3>
+      <pre><code>{
+  "members": [
+    {
+      "id": "1",
+      "name": "Ahmed Ben Ali",
+      "type": "admin",
+      "cin": "12345678",
+      "createDate": "2024-01-15"
+    }
+  ],
+  "EVTS": [
+    {
+      "id": "1",
+      "Titre": "Conférence Angular",
+      "dateDebut": "2024-03-01",
+      "dateFin": "2024-03-03",
+      "description": "Formation Angular avancé",
+      "image": "angular.jpg"
+    }
+  ]
+}</code></pre>
+
+      <h3>Démarrer le serveur</h3>
+      <pre><code>json-server --watch src/assests/db.json --port 3000</code></pre>
+
+      <h3>Routes générées automatiquement</h3>
+      <table>
+        <tr><th>Méthode HTTP</th><th>URL</th><th>Action</th></tr>
+        <tr><td>GET</td><td>/members</td><td>Récupérer tous les membres</td></tr>
+        <tr><td>GET</td><td>/members/:id</td><td>Récupérer un membre par ID</td></tr>
+        <tr><td>POST</td><td>/members</td><td>Ajouter un membre</td></tr>
+        <tr><td>PUT</td><td>/members/:id</td><td>Modifier complètement un membre</td></tr>
+        <tr><td>PATCH</td><td>/members/:id</td><td>Modifier partiellement un membre</td></tr>
+        <tr><td>DELETE</td><td>/members/:id</td><td>Supprimer un membre</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="composants">
+    <h2>3️⃣ Création des Composants</h2>
+    <div class="card">
+      <h3>Commande Angular CLI</h3>
+      <pre><code>ng generate component member           # Composant liste
+ng generate component member-form      # Composant formulaire (create + edit)
+ng generate component confirm-dialog   # Dialog de confirmation</code></pre>
+
+      <h3>Anatomie d'un composant Standalone</h3>
+      <pre><code>@Component({
+  selector: 'app-member',           // ← Balise HTML utilisée dans d'autres templates
+  templateUrl: './member.html',     // ← Template HTML
+  styleUrl: './member.css',         // ← Styles CSS
+  standalone: true,                 // ← Composant autonome (pas besoin de NgModule)
+  imports: [                        // ← Modules nécessaires dans ce composant
+    CommonModule,                   //   *ngIf, *ngFor, DatePipe, AsyncPipe...
+    MatTableModule,                 //   mat-table
+    MatIconModule,                  //   mat-icon
+    MatButtonModule,                //   mat-raised-button
+    RouterLink                      //   routerLink directive
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush  // ← Optimisation des performances
+})
+export class MemberComponent implements OnInit {
+  // ...
+}</code></pre>
+
+      <div class="concept">
+        <h4>📐 Structure fonctionnelle des composants dans ce projet</h4>
+        <table>
+          <tr><th>Composant</th><th>Rôle</th><th>Template clé</th></tr>
+          <tr><td>MemberComponent</td><td>Afficher la liste des membres</td><td>mat-table, routerLink, MatDialog</td></tr>
+          <tr><td>MemberFormComponent</td><td>Créer ET modifier un membre (même composant)</td><td>FormGroup, formControlName</td></tr>
+          <tr><td>Events</td><td>Afficher les événements avec filtres et CRUD</td><td>mat-table, MatDialog, DatePipe</td></tr>
+          <tr><td>ConfirmDialog</td><td>Dialog de confirmation avant suppression</td><td>MatDialogRef, Yes/No buttons</td></tr>
+          <tr><td>EvtCreateComp</td><td>Dialog pour créer/modifier un événement</td><td>Formulaire modal</td></tr>
+          <tr><td>Template</td><td>Layout principal avec navigation (shell)</td><td>router-outlet</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="routes">
+    <h2>4️⃣ Définir les Routes</h2>
+    <div class="card">
+      <h3>app.routes.ts — Configuration complète</h3>
+      <pre><code>import { Routes } from '@angular/router';
+import { MemberFormComponent } from './member-form/member-form.component';
+import { MemberComponent }     from './member/member.component';
+import { Template }            from './template/template';
+import { Events }              from './events/events';
+
+export const routes: Routes = [
+  {
+    path: '',
+    component: Template,        // ← Layout principal (contient <router-outlet>)
+    children: [
+      { path: 'create',      component: MemberFormComponent },   // Créer un membre
+      { path: 'edit/:id',    component: MemberFormComponent },   // Modifier (même composant)
+      { path: 'dashboard',   component: Dashboard },
+      { path: 'events',      component: Events },
+      { path: 'member',      component: MemberComponent },
+      { path: '',            component: MemberComponent },       // Route par défaut
+      { path: '**',          component: MemberComponent },       // Route 404 fallback
+    ]
+  }
+];</code></pre>
+
+      <h3>Concepts de Routage</h3>
+      <div class="concept">
+        <h4>🔑 Routes imbriquées (children)</h4>
+        <p>Le composant <span class="inline-code">Template</span> est le <strong>shell</strong> de l'application. Il contient la navigation et un <span class="inline-code">&lt;router-outlet&gt;</span> où Angular insère le composant enfant selon l'URL active.</p>
+      </div>
+      <div class="concept">
+        <h4>🔑 Paramètre de route <span class="inline-code">:id</span></h4>
+        <p>Le même <span class="inline-code">MemberFormComponent</span> gère la création (<span class="inline-code">/create</span>) et la modification (<span class="inline-code">/edit/42</span>). On distingue les deux cas avec <span class="inline-code">snapshot.params['id']</span>.</p>
+        <pre><code>// Dans MemberFormComponent.ngOnInit()
+this.idcourant = this.activatedRoute.snapshot.params['id'];
+// Si idcourant existe → mode édition ; sinon → mode création
+if (this.idcourant) {
+  this.isEditMode = true;
+  this.MS.GetMemberById(this.idcourant).subscribe((m) => {
+    this.form = new FormGroup({ cin: new FormControl(m.cin), ... });
+  });
+}</code></pre>
+      </div>
+
+      <h3>Enregistrer les routes — app.config.ts</h3>
+      <pre><code>export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),               // ← Active le routage
+    provideHttpClient(withFetch()),      // ← Active HttpClient
+    provideClientHydration(withEventReplay())
+  ]
+};</code></pre>
+
+      <div class="concept warning">
+        <h4>⚠️ RouterModule.forRoot vs RouterModule.forChild</h4>
+        <p><strong>forRoot()</strong> : utilisé <em>une seule fois</em> à la racine de l'application. Il enregistre les services de routage (Router, ActivatedRoute...)<br/>
+        <strong>forChild()</strong> : utilisé dans les modules secondaires (feature modules) — sans recréer les services.</p>
+        <p>En Angular standalone moderne on utilise <span class="inline-code">provideRouter(routes)</span> dans <span class="inline-code">app.config.ts</span> — équivalent à forRoot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="services">
+    <h2>5️⃣ Création des Services</h2>
+    <div class="card">
+      <h3>Commande</h3>
+      <pre><code>ng generate service services/member</code></pre>
+
+      <h3>MemberService complet</h3>
+      <pre><code>import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { member } from "../models/member";
+import { Observable } from "rxjs";
+
+@Injectable({
+  providedIn: 'root'   // ← Singleton : une seule instance pour toute l'app
+})
+export class MemberService {
+  constructor(private httpClient: HttpClient) {}
+
+  // GET — Récupérer tous les membres
+  GetallMembers(): Observable&lt;member[]&gt; {
+    return this.httpClient.get&lt;member[]&gt;('http://localhost:3000/members');
+  }
+
+  // GET — Récupérer un membre par ID
+  GetMemberById(id: string): Observable&lt;member&gt; {
+    return this.httpClient.get&lt;member&gt;(`http://localhost:3000/members/${id}`);
+  }
+
+  // POST — Ajouter un membre
+  AjouterMember(member: member): Observable&lt;void&gt; {
+    return this.httpClient.post&lt;void&gt;('http://localhost:3000/members', member);
+  }
+
+  // PUT — Modifier complètement un membre
+  ModifierMember(member: member): Observable&lt;member&gt; {
+    return this.httpClient.put&lt;member&gt;(`http://localhost:3000/members/${member.id}`, member);
+  }
+
+  // PATCH — Modifier partiellement un membre
+  updateMember2(id: string, member: member): Observable&lt;void&gt; {
+    return this.httpClient.patch&lt;void&gt;(`http://localhost:3000/members/${id}`, member);
+  }
+
+  // DELETE — Supprimer un membre
+  SupprimerMember(id: string): Observable&lt;void&gt; {
+    return this.httpClient.delete&lt;void&gt;(`http://localhost:3000/members/${id}`);
+  }
+}</code></pre>
+
+      <div class="concept success">
+        <h4>✅ Rôle du décorateur @Injectable</h4>
+        <p><span class="inline-code">@Injectable({ providedIn: 'root' })</span> indique à Angular que ce service peut être <strong>injecté</strong> dans n'importe quel composant et qu'il sera créé en tant que <strong>Singleton</strong> — une seule instance pour toute l'application. C'est le conteneur d'injection d'Angular qui gère la création et le partage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="appels">
+    <h2>6️⃣ Appels des Méthodes de Service dans les Composants</h2>
+    <div class="card">
+
+      <h3>Injection de Dépendances</h3>
+      <pre><code>// Dans MemberComponent — le constructeur déclare les dépendances
+constructor(
+  private ms: MemberService,          // ← Service métier
+  private cdr: ChangeDetectorRef,     // ← Détection de changements (OnPush)
+  private dialog: MatDialog,          // ← Service pour ouvrir les dialogs
+  private router: Router              // ← Service de navigation
+) {}</code></pre>
+
+      <div class="concept">
+        <h4>💡 Comment fonctionne l'injection de dépendances ?</h4>
+        <p>Angular lit les types des paramètres du constructeur, cherche dans son conteneur d'instances si un service de ce type existe déjà (Singleton), et l'injecte. <strong>On ne fait jamais</strong> <span class="inline-code">new MemberService()</span> manuellement dans un composant.</p>
+      </div>
+
+      <h3>ngOnInit — Charger les données au démarrage</h3>
+      <pre><code>ngOnInit(): void {
+  this.ms.GetallMembers().subscribe({
+    next: (res) => {             // ← Appelé quand les données arrivent
+      this.dataSource = res;
+      this.cdr.markForCheck();   // ← Forcer la mise à jour de la vue (OnPush)
+    },
+    error: (err) => {            // ← Appelé si erreur HTTP
+      console.error(err);
+    }
+  });
+}</code></pre>
+
+      <div class="concept">
+        <h4>💡 Pourquoi ngOnInit et pas le constructeur ?</h4>
+        <p>Le <strong>constructeur</strong> = initialisation de la classe (injection des dépendances uniquement). <strong>ngOnInit</strong> = premier hook Angular, appelé après l'injection et l'initialisation des propriétés. C'est ici qu'on fait les appels HTTP, car le composant est prêt.</p>
+      </div>
+
+      <h3>Opérations CRUD complètes</h3>
+      <pre><code>// ─── DELETE avec Dialog de confirmation ───
+delete(id: string): void {
+  let dialogRef = this.dialog.open(ConfirmDialog, {
+    height: '200px', width: '300px',
+  });
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {                              // ← L'utilisateur a confirmé
+      this.ms.SupprimerMember(id).subscribe({
+        next: () => {
+          this.loadMembers();                  // ← Recharger la liste
+        }
+      });
+    }
+  });
+}
+
+// ─── NAVIGATE vers le formulaire d'édition ───
+edit(id: string): void {
+  this.router.navigate(['/edit', id]);         // ← /edit/42
+}
+
+// ─── Recharger les données ───
+private loadMembers(): void {
+  this.ms.GetallMembers().subscribe({
+    next: (res) => {
+      this.dataSource = res;
+      this.cdr.markForCheck();
+    }
+  });
+}</code></pre>
+
+      <h3>FormGroup — Formulaire réactif</h3>
+      <pre><code>// Initialisation dans ngOnInit
+this.form = new FormGroup({
+  cin:        new FormControl(null),   // ← null = vide à la création
+  name:       new FormControl(null),
+  type:       new FormControl(null),
+  createDate: new FormControl(null)
+});
+
+// En mode édition : pré-remplir avec les données existantes
+this.MS.GetMemberById(this.idcourant).subscribe((m) => {
+  this.form = new FormGroup({
+    cin:        new FormControl(m.cin),
+    name:       new FormControl(m.name),
+    type:       new FormControl(m.type),
+    createDate: new FormControl(m.createDate)
+  });
+});
+
+// Soumission
+sub() {
+  if (this.idcourant) {
+    // Mode édition — PUT
+    this.MS.updateMember1({ ...this.form.value, id: this.idcourant })
+      .subscribe(() => this.router.navigate(['']));
+  } else {
+    // Mode création — POST
+    this.MS.AjouterMember(this.form.value)
+      .subscribe(() => this.router.navigate(['']));
+  }
+}</code></pre>
+
+      <h4>Template HTML du formulaire réactif</h4>
+      <pre><code>&lt;form [formGroup]="form" (ngSubmit)="sub()"&gt;
+  &lt;input matInput formControlName="cin"&gt;    &lt;!-- liaison bidirectionnelle avec FormControl --&gt;
+  &lt;input matInput formControlName="name"&gt;
+  &lt;button type="submit"&gt;{{ isEditMode ? 'Update' : 'Create' }}&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="dialog">
+    <h2>7️⃣ Création et Configuration des Dialogs</h2>
+    <div class="card">
+      <h3>ConfirmDialog — Confirmation avant suppression</h3>
+      <pre><code>@Component({
+  selector: 'app-confirm-dialog',
+  imports: [MatDialogTitle, MatDialogContent, MatDialogActions,
+            MatDialogClose, MatButtonModule],
+  templateUrl: './confirm-dialog.html',
+  styleUrl: './confirm-dialog.css',
+})
+export class ConfirmDialog {
+  // MatDialogRef : référence au dialog ouvert — permet de le fermer
+  // et de renvoyer une valeur (true/false) à l'appelant
+  constructor(public dialogRef: MatDialogRef&lt;ConfirmDialog&gt;) {}
+}</code></pre>
+
+      <h3>Template du dialog (confirm-dialog.html)</h3>
+      <pre><code>&lt;h2 mat-dialog-title&gt;Confirmation&lt;/h2&gt;
+&lt;mat-dialog-content&gt;Êtes-vous sûr de vouloir supprimer ?&lt;/mat-dialog-content&gt;
+&lt;mat-dialog-actions&gt;
+  &lt;button mat-button [mat-dialog-close]="false"&gt;Annuler&lt;/button&gt;
+  &lt;button mat-button [mat-dialog-close]="true" color="warn"&gt;Supprimer&lt;/button&gt;
+&lt;/mat-dialog-actions&gt;</code></pre>
+
+      <div class="concept">
+        <h4>🔄 Flux complet d'un Dialog</h4>
+        <ol style="padding-left:20px;line-height:2">
+          <li>Composant appelle <span class="inline-code">this.dialog.open(ConfirmDialog)</span></li>
+          <li>Angular crée et affiche le dialog</li>
+          <li>L'utilisateur clique "Oui" → <span class="inline-code">[mat-dialog-close]="true"</span></li>
+          <li><span class="inline-code">afterClosed().subscribe(result => ...)</span> reçoit <span class="inline-code">true</span></li>
+          <li>Le composant exécute la suppression</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="concepts">
+    <h2>🧠 Concepts Clés d'Angular</h2>
+
+    <div class="card">
+      <h3>HttpClient — Rôle et Fonctionnement</h3>
+      <div class="concept">
+        <p><span class="inline-code">HttpClient</span> est le service Angular pour envoyer des requêtes HTTP. Il est fourni via <span class="inline-code">provideHttpClient()</span> dans <span class="inline-code">app.config.ts</span>.</p>
+        <p><strong>Toutes ses méthodes retournent un <span class="inline-code">Observable</span></strong> — elles ne font rien tant qu'on n'appelle pas <span class="inline-code">.subscribe()</span>.</p>
+      </div>
+      <pre><code>// HttpClient : requête lazy (ne s'exécute qu'avec subscribe)
+this.httpClient.get&lt;member[]&gt;('http://localhost:3000/members')
+// ↑ Ce code seul NE FAIT RIEN — il crée juste un Observable
+
+// Il faut subscribe() pour déclencher la requête :
+this.httpClient.get&lt;member[]&gt;('http://localhost:3000/members')
+  .subscribe({
+    next: (data) => console.log(data),
+    error: (err) => console.error(err)
+  });</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Observable — Rôle et Différence avec Promise</h3>
+      <table>
+        <tr><th></th><th>Observable (RxJS)</th><th>Promise</th></tr>
+        <tr><td>Exécution</td><td>Lazy (attend subscribe)</td><td>Eager (s'exécute immédiatement)</td></tr>
+        <tr><td>Valeurs</td><td>Peut émettre plusieurs valeurs</td><td>Une seule valeur</td></tr>
+        <tr><td>Annulation</td><td>Oui (unsubscribe)</td><td>Non</td></tr>
+        <tr><td>Opérateurs</td><td>map, filter, tap, retry...</td><td>then, catch</td></tr>
+      </table>
+      <pre><code>// Observable avec les 3 callbacks
+this.ms.GetallMembers().subscribe({
+  next:     (res) => { this.dataSource = res; },   // données reçues
+  error:    (err) => { console.error(err); },      // erreur HTTP
+  complete: ()    => { console.log('done'); }      // flux terminé
+});</code></pre>
+
+      <div class="concept warning">
+        <h4>⚠️ Pourquoi le type est-il void et pas member pour AjouterMember ?</h4>
+        <pre><code>// POST — on envoie un member, mais le serveur ne renvoie rien d'utile
+AjouterMember(member: member): Observable&lt;void&gt; {
+  return this.httpClient.post&lt;void&gt;('http://localhost:3000/members', member);
+}
+// void = on n'attend pas de données en retour, on veut juste savoir si ça a réussi</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Data Binding en Angular — 4 Types</h3>
+      <table>
+        <tr><th>Type</th><th>Syntaxe</th><th>Direction</th><th>Exemple dans le projet</th></tr>
+        <tr><td>Interpolation</td><td><span class="inline-code">{{ }}</span></td><td>Composant → Vue</td><td><span class="inline-code">{{ element.name }}</span></td></tr>
+        <tr><td>Property Binding</td><td><span class="inline-code">[prop]="val"</span></td><td>Composant → Vue</td><td><span class="inline-code">[dataSource]="dataSource"</span></td></tr>
+        <tr><td>Event Binding</td><td><span class="inline-code">(event)="fn()"</span></td><td>Vue → Composant</td><td><span class="inline-code">(click)="delete(element.id)"</span></td></tr>
+        <tr><td>Two-way Binding</td><td><span class="inline-code">[(ngModel)]</span></td><td>Bidirectionnel</td><td>Utilisé avec FormsModule</td></tr>
+      </table>
+      <pre><code>&lt;!-- Interpolation --&gt;
+{{ element.name }}
+
+&lt;!-- Property binding : passe la valeur de la variable dataSource à l'attribut dataSource --&gt;
+&lt;table mat-table [dataSource]="dataSource"&gt;
+
+&lt;!-- Event binding : appelle la méthode delete() avec l'id --&gt;
+&lt;button (click)="delete(element.id)"&gt;
+
+&lt;!-- Conditional display --&gt;
+&lt;h2&gt;{{ isEditMode ? 'Edit Member' : 'Create New Member' }}&lt;/h2&gt;</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>routerLink vs (click) + router.navigate</h3>
+      <div class="card-row">
+        <div>
+          <h4>✅ routerLink — navigation statique</h4>
+          <pre><code>&lt;!-- Dans member.html --&gt;
+&lt;button routerLink="/create"&gt;Create&lt;/button&gt;
+
+&lt;!-- Avec paramètre dynamique --&gt;
+&lt;button [routerLink]="['/edit', element.id]"&gt;Edit&lt;/button&gt;</code></pre>
+          <p>Utilisé quand la destination est connue dans le template. Déclaratif.</p>
+        </div>
+        <div>
+          <h4>✅ router.navigate — navigation programmatique</h4>
+          <pre><code>// Dans member.component.ts
+edit(id: string): void {
+  this.router.navigate(['/edit', id]);
+}
+// Après une opération async (submit form)
+this.MS.AjouterMember(data).subscribe(() => {
+  this.router.navigate(['']);  // retour à la liste
+});</code></pre>
+          <p>Utilisé dans la logique TypeScript, après une action ou condition.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>snapshot — Lire les paramètres de route</h3>
+      <pre><code>// Route définie : /edit/:id
+// URL réelle : /edit/42
+
+// ActivatedRoute.snapshot = photo instantanée de la route au moment du chargement
+this.idcourant = this.activatedRoute.snapshot.params['id']; // "42"
+
+// Équivalent avec Observable (pour mises à jour dynamiques sans rechargement)
+this.activatedRoute.params.subscribe(params => {
+  this.idcourant = params['id'];
+});</code></pre>
+      <div class="concept">
+        <p><span class="inline-code">snapshot</span> est suffisant quand le composant est recréé à chaque navigation (cas typique). L'Observable <span class="inline-code">params</span> est nécessaire si le composant reste le même instance et que l'URL change (ex: pagination).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Imports dans le composant vs dans app.ts</h3>
+      <table>
+        <tr><th></th><th>Imports dans @Component</th><th>Providers dans app.config.ts</th></tr>
+        <tr><td>Pour quoi</td><td>Modules de template (directives, pipes, composants)</td><td>Services globaux (HttpClient, Router...)</td></tr>
+        <tr><td>Exemple</td><td>MatTableModule, CommonModule, RouterLink</td><td>provideRouter(), provideHttpClient()</td></tr>
+        <tr><td>Scope</td><td>Ce composant uniquement</td><td>Toute l'application</td></tr>
+      </table>
+      <pre><code>// ✅ Dans @Component.imports : tout ce que le TEMPLATE utilise
+@Component({
+  imports: [
+    CommonModule,       // *ngIf, *ngFor, DatePipe
+    MatTableModule,     // mat-table, matColumnDef...
+    MatIconModule,      // mat-icon
+    RouterLink          // routerLink directive
+  ]
+})
+
+// ✅ Dans app.config.ts : services globaux
+providers: [
+  provideRouter(routes),          // Active le Router, ActivatedRoute...
+  provideHttpClient(withFetch())  // Active HttpClient dans toute l'app
+]</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Singleton vs Factory — Patron de conception</h3>
+      <div class="card-row">
+        <div>
+          <div class="concept success">
+            <h4>Singleton (utilisé par Angular pour les services)</h4>
+            <p>Une <strong>seule instance</strong> créée par Angular pour toute l'application. Toutes les injections reçoivent le <em>même objet</em>.</p>
+            <pre><code>@Injectable({
+  providedIn: 'root' // ← SINGLETON
+})
+export class MemberService { ... }
+// MemberComponent et MemberFormComponent
+// partagent la MÊME instance de MemberService</code></pre>
+          </div>
+        </div>
+        <div>
+          <div class="concept danger">
+            <h4>Factory (nouvelle instance à chaque fois)</h4>
+            <p>Applicable quand on veut isoler l'état entre composants. Non utilisé ici, mais possible via des providers locaux.</p>
+            <pre><code>@Component({
+  // Provider local = nouvelle instance
+  // juste pour ce composant
+  providers: [MemberService]
+})
+export class MemberComponent { }</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>ChangeDetection OnPush — Optimisation</h3>
+      <pre><code>@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush
+  // Angular ne vérifie ce composant QUE quand :
+  // 1. Un @Input() change de référence
+  // 2. Un événement DOM dans ce composant se déclenche
+  // 3. On appelle manuellement cdr.markForCheck()
+})
+
+// Après mise à jour asynchrone, on doit notifier Angular :
+this.ms.GetallMembers().subscribe({
+  next: (res) => {
+    this.dataSource = res;
+    this.cdr.markForCheck(); // ← "Angular, mets à jour cette vue !"
+  }
+});</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Pipe Date — Affichage formaté</h3>
+      <pre><code>&lt;!-- CORRECT : dd = jour du mois (01-31) --&gt;
+{{ element.dateDebut | date:'MM/dd/yyyy' }}   → 03/05/2026
+
+&lt;!-- FAUX : DD = jour de l'année (001-365) --&gt;
+{{ element.dateDebut | date:'MM/DD/yyyy' }}   → 03/065/2026
+
+&lt;!-- Autres formats --&gt;
+{{ element.dateDebut | date:'longDate' }}      → March 5, 2026
+{{ element.dateDebut | date:'short' }}         → 3/5/26, 12:00 AM</code></pre>
+      <div class="concept warning">
+        <p>⚠️ Le Pipe Date <strong>ne modifie pas</strong> la variable. Il transforme l'affichage uniquement. La valeur originale <span class="inline-code">element.dateDebut</span> reste inchangée. (QCM question 4)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="comments">
+    <h2>💬 Explication des Commentaires du Code</h2>
+
+    <div class="card">
+      <h4>1. Dans member.component.ts</h4>
+      <pre><code>//injection de dependances
+//la creation de l'instance et son utilisation
+//angular utilise 2 patron singleton et observable
+//singleton : une seule instance pour toute l'application
+//          pourquoi ? pour economiser la memoire et partager les données
+//factory : une nouvelle instance a chaque fois qu'on en a besoin</code></pre>
+      <p>Ce commentaire explique pourquoi on utilise le constructeur pour recevoir <span class="inline-code">MemberService</span> au lieu de faire <span class="inline-code">new MemberService()</span>. Angular gère le cycle de vie du service — un seul objet partagé entre tous les composants qui l'injectent.</p>
+
+      <h4>2. Dans member.service.ts</h4>
+      <pre><code>//docorateur qui permet de declarer que le service a</code></pre>
+      <p>Commentaire incomplet — il voulait dire : <em>"décorateur qui permet de déclarer que le service est injectable"</em>. <span class="inline-code">@Injectable</span> marque la classe pour le système d'injection d'Angular.</p>
+
+      <h4>3. Dans member.service.ts</h4>
+      <pre><code>AjouterMember(member:member):Observable&lt;void&gt; {//les donne eli bch yjiwoni void</code></pre>
+      <p>En tunisien : "les données qui vont m'arriver [en retour] c'est void". Le serveur (JSON Server) renvoie une réponse vide après un POST réussi — on ne s'attend à récupérer aucune donnée utile, donc le type générique est <span class="inline-code">void</span>.</p>
+
+      <h4>4. Dans member.component.ts — delete()</h4>
+      <pre><code>//lancer la boite de dialogue de confirmation
+//if (click) = confirmer la suppression</code></pre>
+      <p>Décrit le flux : ouvrir le dialog → attendre la réponse → si confirmé, appeler <span class="inline-code">SupprimerMember()</span>.</p>
+
+      <h4>5. Dans member.component.ts — delete()</h4>
+      <pre><code>// dialogRef.close();</code></pre>
+      <p>Commenté car <span class="inline-code">mat-dialog-close</span> dans le template ferme déjà le dialog automatiquement. Appeler <span class="inline-code">dialogRef.close()</span> en plus serait redondant.</p>
+
+      <h4>6. Dans event.service.ts</h4>
+      <pre><code>//envoi requete get</code></pre>
+      <p>Simple rappel que <span class="inline-code">httpClient.get()</span> génère une requête HTTP GET vers l'URL spécifiée.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="qcm">
+    <h2>📝 QCM — Réponses et Explications</h2>
+
+    <!-- Q1 -->
+    <div class="quiz-item">
+      <div class="question">Q1. Méthode de RouterModule pour fournir toutes les routes dans AppModule :</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; A. RouterModule.forChild</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; B. RouterModule.forRoot</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; C. RouterModule</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; D. RouterModule.import</div>
+      <div class="explanation">
+        <strong>forRoot()</strong> = appelé une seule fois dans le module racine. Il enregistre les services globaux (Router, ActivatedRoute). <br/>
+        <strong>forChild()</strong> = dans les feature modules, pour ajouter des routes sans recréer les services.<br/>
+        En Angular standalone : <span class="inline-code">provideRouter(routes)</span> dans <span class="inline-code">app.config.ts</span> remplace fonctionnellement <span class="inline-code">forRoot()</span>.
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-item">
+      <div class="question">Q2. Quel est le nom du module à la base d'une application Angular ?</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; A. Père</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; B. Origine</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; C. Racine (Root)</div>
+      <div class="explanation">Le module principal s'appelle <strong>module racine</strong> ou <em>Root Module</em>. En Angular classique c'est <span class="inline-code">AppModule</span>. En Angular standalone c'est <span class="inline-code">app.config.ts</span> avec <span class="inline-code">bootstrapApplication(AppComponent, appConfig)</span>.</div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-item">
+      <div class="question">Q3. Router fait-il partie de @angular/core ?</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; A. Oui</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; B. Non</div>
+      <div class="explanation">
+        Router est dans le package <strong><span class="inline-code">@angular/router</span></strong> :<br/>
+        <span class="inline-code">import { Router, ActivatedRoute, Routes } from '@angular/router';</span><br/>
+        <span class="inline-code">@angular/core</span> contient Component, Injectable, OnInit, Input, Output, etc.
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-item">
+      <div class="question">Q4. Le pipe Date appliqué à une variable permet de modifier la valeur de la variable :</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; A. Oui</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; B. Non</div>
+      <div class="explanation">
+        Un Pipe Angular est une <strong>transformation d'affichage uniquement</strong>. Il ne modifie jamais la donnée source.
+        <pre style="margin:8px 0"><code>// element.dateDebut = "2026-03-05" ← inchangé en mémoire
+{{ element.dateDebut | date:'MM/dd/yyyy' }}
+// Affiche : "03/05/2026" dans la vue, mais element.dateDebut reste "2026-03-05"</code></pre>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-item">
+      <div class="question">Q5. Dans le routage Angular, la balise qui fait le lien entre le composant et la route active :</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; A. &lt;router&gt;&lt;/router&gt;</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; B. &lt;router-outlet&gt;&lt;/router-outlet&gt;</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; C. &lt;router-display&gt;&lt;/router-display&gt;</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; D. &lt;router-output&gt;&lt;/router-output&gt;</div>
+      <div class="explanation">
+        <span class="inline-code">&lt;router-outlet&gt;</span> est la "fenêtre" où Angular insère le composant correspondant à la route active. Dans ce projet, il est dans le composant <span class="inline-code">Template</span> (le shell), et c'est là qu'apparaissent MemberComponent, Events, etc. selon l'URL.
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-item">
+      <div class="question">Q6. Le service HTTP get/put/post/delete retourne :</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; A. Un objet de type Observable</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; B. Un objet de type any</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; C. Json data</div>
+      <div class="explanation">
+        Toutes les méthodes d'<span class="inline-code">HttpClient</span> retournent un <strong>Observable</strong>. La requête HTTP n'est pas envoyée tant qu'on n'appelle pas <span class="inline-code">.subscribe()</span>.
+        <pre style="margin:8px 0"><code>getAllEvents(): Observable&lt;Evt[]&gt; {
+  return this.httpClient.get&lt;Evt[]&gt;('http://localhost:3000/EVTS');
+  // ↑ retourne Observable&lt;Evt[]&gt; — pas encore les données !</code></pre>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="quiz-item">
+      <div class="question">Q7. Afin d'utiliser HttpClient, il est utile d'importer le module :</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; A. HttpModule</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; B. HttpClientModule / provideHttpClient()</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; C. Http</div>
+      <div class="explanation">
+        Dans Angular classique (avec NgModule) : <span class="inline-code">HttpClientModule</span><br/>
+        Dans Angular standalone (ce projet) : <span class="inline-code">provideHttpClient(withFetch())</span> dans <span class="inline-code">app.config.ts</span>
+        <pre style="margin:8px 0"><code>// app.config.ts
+providers: [
+  provideHttpClient(withFetch())  // ← Active HttpClient globalement
+]</code></pre>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="quiz-item">
+      <div class="question">Q11. Le principe permettant à un composant d'utiliser un service s'appelle :</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; A. Interpolation</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; B. DataBinding</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; C. Injection de dépendances</div>
+      <div class="explanation">
+        <strong>Injection de dépendances (DI)</strong> : Angular crée l'instance du service et la fournit automatiquement au composant via le constructeur.
+        <pre style="margin:8px 0"><code>// Angular injecte MemberService — pas besoin de new MemberService()
+constructor(private ms: MemberService) {}</code></pre>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="quiz-item">
+      <div class="question">Q12. Le type de retour de la fonction GetAllData() : Observable&lt;…&gt; est :</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; A. any</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; B. Data[]</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; C. Data</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; D. void</div>
+      <div class="explanation">
+        Une fonction qui récupère une <em>liste</em> de données retourne <span class="inline-code">Observable&lt;Data[]&gt;</span> — tableau du type.
+        <pre style="margin:8px 0"><code>GetallMembers(): Observable&lt;member[]&gt; { ... }  // tableau
+GetMemberById(id): Observable&lt;member&gt; { ... }  // un seul objet
+SupprimerMember(id): Observable&lt;void&gt; { ... }  // rien en retour</code></pre>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="quiz-item">
+      <div class="question">Q13. Un composant est appelé dans la page appComponent.html à l'aide de :</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; A. son selector</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; B. le nom de la classe du composant</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; C. son templateURL</div>
+      <div class="explanation">
+        Le <span class="inline-code">selector</span> défini dans <span class="inline-code">@Component</span> est la balise HTML à utiliser dans les templates parents.
+        <pre style="margin:8px 0"><code>@Component({ selector: 'app-member', ... })
+// Utilisation dans un template parent :
+&lt;app-member&gt;&lt;/app-member&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="quiz-item">
+      <div class="question">Q14. Un service peut être utilisé dans les composants parce qu'il utilise le décorateur :</div>
+      <div class="option correct" ><span class="badge-correct">✓</span>&nbsp; A. @Injectable</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; B. @Provided</div>
+      <div class="option incorrect"><span class="badge-incorrect">✗</span>&nbsp; C. @used</div>
+      <div class="explanation">
+        <span class="inline-code">@Injectable({ providedIn: 'root' })</span> enregistre le service dans le conteneur d'injection d'Angular. Sans ce décorateur, Angular ne peut pas gérer l'injection.
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 16px">Vrai / Faux</h3>
+
+    <!-- TF1 -->
+    <div class="quiz-item">
+      <div class="question">1. Le Pipe date change le contenu de la variable selon le format utilisé.</div>
+      <div class="true-false">
+        <div class="tf incorrect">Vrai</div>
+        <div class="tf correct">Faux ✓</div>
+      </div>
+      <div class="explanation">
+        Le Pipe transforme <strong>uniquement l'affichage</strong> dans le template. La valeur en mémoire de la variable reste identique. Exemple : <span class="inline-code">dateDebut = "2026-03-05"</span> ne change pas, même si la vue affiche <span class="inline-code">03/05/2026</span>.
+      </div>
+    </div>
+
+    <!-- TF2 -->
+    <div class="quiz-item">
+      <div class="question">2. Dans le conteneur d'instances Angular, une nouvelle instance du service est créée à chaque fois qu'on l'injecte dans un composant.</div>
+      <div class="true-false">
+        <div class="tf incorrect">Vrai</div>
+        <div class="tf correct">Faux ✓</div>
+      </div>
+      <div class="explanation">
+        <strong>Faux — c'est le principe du Singleton.</strong> Quand <span class="inline-code">providedIn: 'root'</span> est utilisé, Angular crée <em>une seule instance</em> du service pour toute l'application. <span class="inline-code">MemberComponent</span> et <span class="inline-code">MemberFormComponent</span> reçoivent tous les deux la <em>même instance</em> de <span class="inline-code">MemberService</span>. Une nouvelle instance n'est créée que si on déclare le service dans les <span class="inline-code">providers</span> locaux d'un composant.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Projet Angular — Member &amp; Events Management · Guide généré le 5 mars 2026</p>
+  <p>Angular 17+ · Angular Material · JSON Server · TypeScript · RxJS</p>
+</footer>
+
+</body>
+</html>

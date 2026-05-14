@@ -1,0 +1,47 @@
+/* Center the form */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #cc53c6, #764ba2);
+}
+
+/* Form card */
+.login-form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Full width inputs */
+.full-width {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+/* Button styling */
+.login-btn {
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* Hover effect */
+.login-btn:hover {
+  transform: scale(1.03);
+  transition: 0.2s;
+}

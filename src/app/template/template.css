@@ -1,0 +1,68 @@
+.layout-shell {
+  height: 100vh;
+  background: linear-gradient(160deg, #eef1f3 0%, #eef4f7 100%);
+}
+
+.app-sidenav {
+  width: 240px;
+  border-right: 1px solid #41033f;
+}
+
+.brand-toolbar {
+  gap: 10px;
+  font-weight: 600;
+  background: #0b2a5b;
+  color: #ffffff;
+}
+
+.top-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #0b2a5b;
+  color: #ffffff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+}
+
+.toolbar-title {
+  margin-left: 8px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.toolbar-button {
+  color: #ffffff;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avatar-placeholder {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.content {
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 12px;
+  }
+}
